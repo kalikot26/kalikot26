@@ -2,43 +2,113 @@
 
 **Full-Stack Developer • Systems Builder • Automation Engineer**
 
-I build software that solves real-world business problems, from full-scale CRM platforms to intelligent automation and multi-agent engineering systems.
+I build, integrate, deploy and maintain real-world software systems, and the AI engineering setup that helps build them.
 
 ---
 
-## 🚀 What I Build
-- Business management platforms
-- AI agent orchestration systems
-- Workflow automation and integrations
-- Production infrastructure
-- Desktop applications and embedded systems
+## 🧠 AI Engineering Ecosystem
+
+Most people use AI to write code. I built an environment where several independent AI systems work as one engineering team: they coordinate, share memory, check each other's work and ship through human-approved releases.
+
+### The AI systems
+| System | Role in the workflow |
+|---|---|
+| **Claude Code** | Architecture, orchestration, engineering coordination and development |
+| **OpenAI Codex** | Implementation, investigation, debugging and verification |
+| **Grok** | Multi-provider builder runs and orchestration during an earlier phase of the workflow |
+| **ChatGPT** | Strategic planning, product concepts, architecture discussions, research and prompt engineering |
+
+They joined at different stages as the workflow evolved, and the providers in active use change over time. The infrastructure below is what lets any of them collaborate.
+
+### The infrastructure that makes them a team
+- **Fleet Bus**: a small file-based message bus for agent-to-agent tasks, gates, reports and handoffs.
+- **Knowledge OS**: Obsidian vaults exposed over MCP as persistent, shared memory, so knowledge survives between sessions.
+- **MCP integrations**: tool access to repositories, documents, browsers and services.
+- **Specialized roles**: orchestrators plan and gate, builders implement, fixers repair, and recon and watcher agents investigate and monitor.
+- **Isolated worktrees**: every task gets its own git worktree and environment, and keeps the same owner until it is done.
+- **Automated PR review and repair**: every pull request goes through automated code review, and the same builder repairs confirmed findings.
+- **Dependency mapping**: knowledge graphs of the codebase for blast-radius analysis before changes.
+- **Human-governed releases**: agents prepare, test and stage; production deploys happen only on the owner's go.
+- **Multi-provider orchestration**: routing work across providers and models, with context kept small and focused.
+
+```mermaid
+flowchart TB
+    owner["Human owner<br/>decisions and approvals"]
+    chatgpt["ChatGPT<br/>strategy and planning"]
+
+    subgraph ai["AI systems"]
+        claude["Claude Code<br/>orchestration"]
+        codex["Codex<br/>implementation"]
+        grok["Grok<br/>multi-provider runs"]
+    end
+
+    subgraph infra["Collaboration infrastructure"]
+        bus["Fleet Bus<br/>agent messaging"]
+        kos["Knowledge OS<br/>Obsidian + MCP"]
+    end
+
+    subgraph roles["Specialized agents"]
+        orch["Orchestrators"]
+        build["Builders and fixers"]
+        verify["Recon and watchers"]
+    end
+
+    repo["GitHub repositories<br/>isolated worktrees"]
+    gates["Quality gates<br/>automated review, tests, smoke checks"]
+    prod["Production<br/>owner-approved deploys"]
+
+    owner <--> chatgpt
+    owner --> claude
+    chatgpt -.-> claude
+    claude <--> bus
+    codex <--> bus
+    grok <--> bus
+    claude <--> kos
+    codex <--> kos
+    bus --> orch
+    orch --> build
+    orch --> verify
+    build --> repo
+    verify --> repo
+    repo --> gates
+    gates --> owner
+    owner --> prod
+```
 
 ---
 
-## 🧩 Current Projects
-- 🏢 **Company CRM (private)**: full CRM built for a company. Leads, deals, calculators, contracts with e-sign, projects, field measurements, permits, financials, team chat and an in-app email workspace.
-  - Integrations: QuickBooks Online, Zoho, Microsoft 365 (Graph), RingCentral, WhatsApp.
-  - Security: an AI-assisted email risk checker, plus a companion Chrome/Edge extension that warns staff about scam links and fake senders.
-  - Shipping: blue/green deploys, Playwright smoke tests, CodeRabbit reviews on every PR.
-- 🔒 **Private project**: multi-tenant PWA with campaign planning, client accounts and offline-ready messaging.
-- 🏀 **RallyUp**: mobile-first sports crew app that turns group chat into real games and outings. Next.js PWA on Postgres.
-- 🗂️ **Obsidian Vault Community**: self-hosted, multi-user Obsidian vaults that AI agents can read and write over MCP. Each person's vault stays private.
-- 🚌 **Fleet Bus**: a message bus that lets many Claude Code sessions coordinate without stepping on each other.
-- 📊 **Power BI reporting**: sales and operations dashboards on top of the CRM's data.
+## 🏗️ Systems I Build
+
+### Enterprise CRM · private · production
+A full business platform built for a company, replacing a patchwork of SaaS tools and spreadsheets. I'm the engineer behind it.
+- **Operations**: leads, deals, pricing calculators, contracts with e-sign, measurements, permits, projects, purchase and work orders, scheduling and ticketing.
+- **Communications**: email, SMS, voice, WhatsApp and team chat in one place, with an AI-assisted email risk checker and a companion browser security extension.
+- **Finance and integrations**: invoicing and accounting sync with QuickBooks, plus Microsoft 365, RingCentral and Zoho.
+- **Production infrastructure**: role-based access with 2FA, blue/green deploys, smoke tests and hourly backups.
+
+### Obsidian Vault Community · private · in production use
+Self-hosted, multi-user Obsidian vaults that AI agents read and write over MCP. Each person's vault stays private: admins manage accounts and keys but cannot read anyone's notes.
+
+### Developer tooling · public
+- [**KaliClaude**](https://github.com/kalikot26/KaliClaude-Claude-Profile-Switcher): isolated Claude Desktop profiles that run side by side, a CLI pool with usage-limit failover, and history sync across accounts.
+- [**Codex Profile Switcher + KalikotAISW**](https://github.com/kalikot26/Codex-Profile-Switcher): switch Codex accounts without ending sessions, with live usage bars and rotation. KalikotAISW extends it into a multi-provider manager (Codex, Claude Code, Google Antigravity), built on the open-source `aisw` CLI.
+- [**Kalikot Macro**](https://github.com/kalikot26/Kalikot-Macro): Windows keyboard and mouse macro recorder with a step editor, loops, background playback and several macros at once, shipped as a standalone app.
+
+### Also
+Commercial websites and client platforms, including a reservation system and a multi-tenant campaign platform built with a team (private).
 
 ---
 
-## 🤖 How I Work
-I run development with **AI agent teams** (Claude Code, Codex, Grok and MCP). Agents plan, build, review and QA in parallel; humans sign off on what ships.
+## ⚙️ Technology by Purpose
+- **Applications**: `TypeScript` `Next.js` `React` `Node.js` `Python` `C#` `Java`
+- **Data**: `MySQL / MariaDB` `PostgreSQL` `SQLite` `Prisma` `Supabase`
+- **Infrastructure**: `Linux` `Nginx` `Docker` `Git / GitHub` `Playwright`
+- **AI engineering**: `Claude Code` `Codex` `MCP` `Obsidian` `multi-agent orchestration`
+- **Desktop**: `Tkinter` `customtkinter` `PyInstaller`
 
 ---
 
-## ⚡ My Technology Stack
-`TypeScript` `Next.js` `React` `Node.js` `Python` `C#` `Java` `MySQL / MariaDB` `PostgreSQL` `Docker` `Linux` `Nginx` `GitHub` `AWS` `n8n` `MCP` `Playwright` `Arduino`
-
----
-
-## 🧠 Engineering Philosophy
+## 🧭 Engineering Philosophy
 I don't just want to know how something works. I want to understand why it works, how it can break, and how it can be improved.
 
 **Build. Understand. Automate. Evolve.**
@@ -49,10 +119,10 @@ I don't just want to know how something works. I want to understand why it works
 - ✈️ [Flight Reservation App (Java)](https://github.com/kalikot26/FlightReservation): 1st Runner-Up, STI CodeFest 2024
 - 🗣️ [Root-Bot Voice Control (C#)](https://github.com/kalikot26/root-bot-voice-control): custom voice assistant with command mapping
 - 🎤 [PR2 Voice Presentation (C#)](https://github.com/kalikot26/pr2-voice-presentation): voice-controlled classroom tool
-- 🏫 [SchoolMonitor (Java)](https://github.com/kalikot26/schoolmonitor-id-tracking-system): ID verification and role-based login
-- 🧠 [Aztec Validator Script (Bash)](https://github.com/kalikot26/aztec-validator-registration-script): blockchain validator onboarding automation
+- 🏫 [SchoolMonitor (Java)](https://github.com/kalikot26/schoolmonitor-id-tracking-system): campus ID verification and role-based login
+- 🧩 [Aztec Validator Script (Bash)](https://github.com/kalikot26/aztec-validator-registration-script): validator onboarding automation
 
 ---
 
 ## 📫 Reach Me
-johnvenice261999@gmail.com · open to backend, database and AI-agent tooling collaborations.
+johnvenice261999@gmail.com · open to backend, systems and AI-engineering collaborations.

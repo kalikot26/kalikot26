@@ -76,6 +76,9 @@ Self-hosted, multi-user Obsidian vaults that AI agents read and write over MCP. 
 ### Campaign Management Platform · private
 Multi-tenant PWA for running client campaigns: campaign and batch operations, approvals and content review, task and workload distribution, team collaboration, and reporting dashboards. Co-built with a teammate.
 
+### Business Intelligence · Power BI
+Multi-page Power BI reports built for business stakeholders: data modeling, Power Query transformations, DAX measures, KPI and SLA tracking, and guided report tours, with scripted generation to keep reports consistent and repeatable.
+
 ### PET Bottle Reverse Vending Machine · delivered
 Arduino-based reverse vending machine built for a client: hardware reverse engineering, firmware development and physical component integration, from bench prototype to a working machine.
 

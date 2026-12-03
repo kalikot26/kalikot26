@@ -73,17 +73,23 @@ Self-hosted, multi-user Obsidian vaults that AI agents read and write over MCP. 
 - [**Codex Profile Switcher + KalikotAISW**](https://github.com/kalikot26/Codex-Profile-Switcher): switch Codex accounts without ending sessions, with live usage bars and rotation. KalikotAISW extends it into a multi-provider manager (Codex, Claude Code, Google Antigravity), built on the open-source `aisw` CLI.
 - [**Kalikot Macro**](https://github.com/kalikot26/Kalikot-Macro): Windows keyboard and mouse macro recorder with a step editor, loops, background playback and several macros at once, shipped as a standalone app.
 
+### Campaign Management Platform · private
+Multi-tenant PWA for running client campaigns: campaign and batch operations, approvals and content review, task and workload distribution, team collaboration, and reporting dashboards.
+
+### PET Bottle Reverse Vending Machine · delivered
+Arduino-based reverse vending machine built for a client: hardware reverse engineering, firmware development and physical component integration, from bench prototype to a working machine.
+
 ### Also
-Commercial websites and client platforms, including a reservation system and a multi-tenant campaign platform built with a team (private).
+Commercial websites and a car rental reservation system with its own staff console (private).
 
 ---
 
 ## ⚙️ Technology by Purpose
 - **Applications**: `TypeScript` `Next.js` `React` `Node.js` `Python` `C#` `Java`
-- **Data**: `MySQL / MariaDB` `PostgreSQL` `SQLite` `Prisma` `Supabase`
-- **Infrastructure**: `Linux` `Nginx` `Docker` `Git / GitHub` `Playwright`
-- **AI engineering**: `Claude Code` `Codex` `MCP` `Obsidian` `multi-agent orchestration`
-- **Desktop**: `Tkinter` `customtkinter` `PyInstaller`
+- **Data and analytics**: `MySQL / MariaDB` `PostgreSQL` `SQLite` `Prisma` `Supabase` `Power BI (DAX, Power Query, dashboards)`
+- **Infrastructure**: `AWS` `Linux` `Nginx` `Docker` `Git / GitHub` `Playwright`
+- **Automation and AI**: `n8n` `Claude Code` `Codex` `MCP` `Obsidian` `multi-agent orchestration`
+- **Desktop and hardware**: `Tkinter` `customtkinter` `PyInstaller` `Arduino`
 
 ---
 

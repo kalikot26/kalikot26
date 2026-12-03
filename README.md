@@ -33,21 +33,24 @@ They joined at different stages as the workflow evolved, and the providers in ac
 
 ```mermaid
 flowchart TB
-    owner["Human owner<br/>decisions and approvals"]
+    owner["Human owner<br/>sets direction, approves releases"]
     chatgpt["ChatGPT<br/>strategy and planning"]
 
     subgraph ai["AI systems"]
+        direction LR
         claude["Claude Code<br/>orchestration"]
         codex["Codex<br/>implementation"]
         grok["Grok<br/>multi-provider runs"]
     end
 
     subgraph infra["Collaboration infrastructure"]
+        direction LR
         bus["Fleet Bus<br/>agent messaging"]
         kos["Knowledge OS<br/>Obsidian + MCP"]
     end
 
     subgraph roles["Specialized agents"]
+        direction LR
         orch["Orchestrators"]
         build["Builders and fixers"]
         verify["Recon and watchers"]
@@ -55,24 +58,18 @@ flowchart TB
 
     repo["GitHub repositories<br/>isolated worktrees"]
     gates["Quality gates<br/>automated review, tests, smoke checks"]
-    prod["Production<br/>owner-approved deploys"]
+    approve{"Owner approval"}
+    prod["Production"]
 
-    owner <--> chatgpt
-    owner --> claude
-    chatgpt -.-> claude
-    claude <--> bus
-    codex <--> bus
-    grok <--> bus
-    claude <--> kos
-    codex <--> kos
-    bus --> orch
-    orch --> build
-    orch --> verify
-    build --> repo
-    verify --> repo
+    owner --> chatgpt
+    owner --> ai
+    chatgpt -.-> ai
+    ai <--> infra
+    infra --> roles
+    roles --> repo
     repo --> gates
-    gates --> owner
-    owner --> prod
+    gates --> approve
+    approve --> prod
 ```
 
 ---

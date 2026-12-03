@@ -74,7 +74,7 @@ Self-hosted, multi-user Obsidian vaults that AI agents read and write over MCP. 
 - [**Kalikot Macro**](https://github.com/kalikot26/Kalikot-Macro): Windows keyboard and mouse macro recorder with a step editor, loops, background playback and several macros at once, shipped as a standalone app.
 
 ### Campaign Management Platform · private
-Multi-tenant PWA for running client campaigns: campaign and batch operations, approvals and content review, task and workload distribution, team collaboration, and reporting dashboards. Co-built with a teammate; I wrote most of the code.
+Multi-tenant PWA for running client campaigns: campaign and batch operations, approvals and content review, task and workload distribution, team collaboration, and reporting dashboards. Co-built with a teammate.
 
 ### PET Bottle Reverse Vending Machine · delivered
 Arduino-based reverse vending machine built for a client: hardware reverse engineering, firmware development and physical component integration, from bench prototype to a working machine.

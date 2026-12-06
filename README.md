@@ -13,10 +13,11 @@ Most people use AI to write code. I built an environment where several independe
 ### The AI systems
 | System | Role in the workflow |
 |---|---|
-| **Claude Code** | Architecture, orchestration, engineering coordination and development |
+| **Claude Code** | Main engineering orchestrator: breaks work into lanes, assigns and coordinates implementation, review and QA; Claude builders also handle architecture, design and development |
 | **OpenAI Codex** | Implementation, investigation, debugging and verification |
 | **Grok** | Multi-provider builder runs and orchestration during an earlier phase of the workflow |
-| **ChatGPT** | Strategic planning, product concepts, architecture discussions, research and prompt engineering |
+| **ChatGPT** | Planner: strategy, product concepts, architecture discussions, research and prompt engineering |
+| **KaliDot (ChatGPT)** | My day-to-day coordination partner: hands scoped tasks to the main orchestrator over the Fleet Bus and follows up on decisions and progress |
 
 They joined at different stages as the workflow evolved, and the providers in active use change over time. The infrastructure below is what lets any of them collaborate.
 
@@ -34,20 +35,23 @@ They joined at different stages as the workflow evolved, and the providers in ac
 ```mermaid
 flowchart TB
     owner["Human owner<br/>direction and release approval"]
-    chatgpt["ChatGPT<br/>strategy and planning"]
-    ai["AI systems<br/>Claude Code · Codex · Grok"]
+    chatgpt["ChatGPT<br/>planner: strategy, product, research"]
+    kalidot["KaliDot<br/>day-to-day coordination partner"]
+    mo["Main orchestrator · Claude Code<br/>breaks work into lanes, coordinates build, review and QA"]
     infra["Collaboration infrastructure<br/>Fleet Bus · Knowledge OS on Obsidian + MCP"]
-    roles["Specialized agents<br/>orchestrators · builders · fixers · watchers"]
+    roles["Specialized agents<br/>builders · fixers · reviewers · QA<br/>Claude Code · Codex"]
     repo["GitHub repositories<br/>isolated worktrees per task"]
     gates["Quality gates<br/>automated review · tests · smoke checks"]
     approve{"Owner approval"}
     prod["Production"]
 
     owner --> chatgpt
-    owner --> ai
-    chatgpt -.-> ai
-    ai <--> infra
-    infra --> roles
+    owner <--> kalidot
+    owner --> mo
+    chatgpt -.-> kalidot
+    kalidot <-->|Fleet Bus handoffs| mo
+    mo <--> infra
+    mo --> roles
     roles --> repo
     repo --> gates
     gates --> approve

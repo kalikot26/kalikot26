@@ -4,6 +4,8 @@
 
 I build, integrate, deploy and maintain real-world software systems, and the AI engineering setup that helps build them.
 
+🌐 **[HireJVA — Portfolio & Projects](https://hirejva.com/)**
+
 ---
 
 ## 🧠 AI Engineering Ecosystem

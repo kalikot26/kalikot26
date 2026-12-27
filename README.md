@@ -18,6 +18,7 @@ Most people use AI to write code. I built an environment where several independe
 | **Grok** | Multi-provider builder runs and orchestration during an earlier phase of the workflow |
 | **ChatGPT** | Planner: strategy, product concepts, architecture discussions, research and prompt engineering |
 | **KaliDot (ChatGPT)** | My day-to-day coordination partner: hands scoped tasks to the main orchestrator over the Fleet Bus and follows up on decisions and progress |
+| **KaliClaude (Duet)** | Independent planning and review partner: challenges assumptions, risks and acceptance criteria with KaliDot, then reconciles one brief before the main orchestrator starts implementation |
 
 They joined at different stages as the workflow evolved, and the providers in active use change over time. The infrastructure below is what lets any of them collaborate.
 
@@ -37,6 +38,7 @@ flowchart TB
     owner["Human owner<br/>direction and release approval"]
     chatgpt["ChatGPT<br/>planner: strategy, product, research"]
     kalidot["KaliDot<br/>day-to-day coordination partner"]
+    duet["KaliClaude (Duet)<br/>independent planning and review partner"]
     mo["Main orchestrator · Claude Code<br/>breaks work into lanes, coordinates build, review and QA"]
     infra["Collaboration infrastructure<br/>Fleet Bus · Knowledge OS on Obsidian + MCP"]
     roles["Specialized agents<br/>builders · fixers · reviewers · QA<br/>Claude Code · Codex"]
@@ -47,9 +49,12 @@ flowchart TB
 
     owner --> chatgpt
     owner <--> kalidot
+    owner <--> duet
     owner --> mo
     chatgpt -.-> kalidot
-    kalidot <-->|Fleet Bus handoffs| mo
+    kalidot <-->|Independent planning and reconciliation| duet
+    kalidot <-->|Reconciled briefs · Fleet Bus handoffs| mo
+    duet -.->|Plan review and reconciliation| mo
     mo <--> infra
     mo --> roles
     roles --> repo

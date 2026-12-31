@@ -1,6 +1,6 @@
 # Hey, I'm Kalikot 👋
 
-**Full-Stack Developer • Systems Builder • Automation Engineer**
+**Full-Stack Software Engineer • Applied AI • DevOps**
 
 I build, integrate, deploy and maintain real-world software systems, and the AI engineering setup that helps build them.
 
@@ -101,8 +101,9 @@ Commercial websites and a car rental reservation system with its own staff conso
 ## ⚙️ Technology by Purpose
 - **Applications**: `TypeScript` `Next.js` `React` `Node.js` `Python` `C#` `Java`
 - **Data and analytics**: `MySQL / MariaDB` `PostgreSQL` `SQLite` `Prisma` `Supabase` `Power BI (DAX, Power Query, dashboards)`
-- **Infrastructure**: `AWS` `Linux` `Nginx` `Docker` `Git / GitHub` `Playwright`
-- **Automation and AI**: `n8n` `Claude Code` `Codex` `MCP` `Obsidian` `multi-agent orchestration`
+- **Infrastructure**: `AWS` `Linux` `Docker` `Nginx` `Caddy` `Cloudflare` `Git / GitHub` `Playwright`
+- **Operations and security**: `DNS` `TLS` `blue/green deploys` `backups and rollback` `access reviews` `server hardening` `SPF / DKIM / DMARC`
+- **Applied AI and automation**: `n8n` `Claude Code` `Codex` `MCP` `Obsidian` `multi-agent orchestration`
 - **Desktop and hardware**: `Tkinter` `customtkinter` `PyInstaller` `Arduino`
 
 ---
